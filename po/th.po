@@ -249,3 +249,12 @@ msgstr "%s: ติดต่อเซิร์ฟเวอร์เสียง�
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: ไม่ได้ติดตั้ง rsvg-convert จึงไม่แสดงไอคอน SVG\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "ขออภัย ใช้รูปนี้ไม่ได้หากชื่อหรือโฟลเดอร์มีช่องว่างตามด้วย #"
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "แสดงทุกอย่างในโฟลเดอร์นี้ไม่ได้: แสดงเฉพาะ %d รายการแรก"

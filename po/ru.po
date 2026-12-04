@@ -249,3 +249,12 @@ msgstr "%s: нет связи с сервером речи, ничего не б
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert не установлен, поэтому значки SVG не показываются\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "К сожалению, эту картинку нельзя использовать, пока в её имени или папке есть пробел, за которым следует #."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "Не всё из этой папки помещается: показаны только первые %d."

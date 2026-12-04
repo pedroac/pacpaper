@@ -249,3 +249,12 @@ msgstr "%s: স্পিচ সার্ভারে পৌঁছানো য�
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert ইনস্টল করা নেই, তাই SVG আইকন দেখানো হচ্ছে না\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "দুঃখিত, এই ছবির নাম বা ফোল্ডারে ফাঁকা জায়গার পরে # থাকলে ছবিটি ব্যবহার করা যাবে না।"
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "এই ফোল্ডারের সবকিছু ধরছে না: শুধু প্রথম %dটি দেখানো হচ্ছে।"

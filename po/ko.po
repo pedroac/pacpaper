@@ -249,3 +249,12 @@ msgstr "%s: 음성 서버에 연결할 수 없어 아무것도 읽지 않습니�
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert가 설치되어 있지 않아 SVG 아이콘이 표시되지 않습니다\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "죄송합니다. 이름이나 폴더에 공백 뒤에 #이 있으면 이 사진을 사용할 수 없습니다."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "이 폴더의 항목을 모두 표시할 수 없어 처음 %d개만 표시합니다."

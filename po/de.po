@@ -249,3 +249,12 @@ msgstr "%s: Sprachserver nicht erreichbar, es wird nichts gesprochen\n"
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert ist nicht installiert, daher werden SVG-Symbole nicht angezeigt\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "Dieses Bild kann leider nicht verwendet werden, solange sein Name oder Ordner ein Leerzeichen gefolgt von # enthält."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "Nicht alles in diesem Ordner passt: Nur die ersten %d werden angezeigt."

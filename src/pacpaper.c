@@ -7,6 +7,7 @@
 #include "viewporter-client-protocol.h"
 #include "wlr-layer-shell-unstable-v1-client-protocol.h"
 #include <errno.h>
+#include <limits.h>
 #include <poll.h>
 #include <signal.h>
 #include <stdio.h>
@@ -48,7 +49,7 @@ static volatile sig_atomic_t quit, reload;
 
 static void load_config(void) {
     paper_config_init(&config);
-    for (int which = 0; which < PAC_CONFIG_LOCATIONS_NO_CWD; which++) {   /* not the folder it was started in */
+    for (int which = 0; which < PAC_CONFIG_LOCATIONS; which++) {
         char path[PAC_FILE_PATH_MAX];
         if (pac_config_path(NULL, "pacpaper", which, path, sizeof path)) pac_config_load_file("pacpaper", path, paper_config_handler, &config);
     }
@@ -263,6 +264,21 @@ static void on_signal(int sig) {
     else quit = 1;
 }
 
+/* If the user's settings are a symbolic link, the folder of what it points to is watched too. */
+static int own_watch = -1, link_watch = -1;
+static char link_name[NAME_MAX + 1];
+
+static void watch_link(int fd) {
+    char path[PAC_FILE_PATH_MAX], real[PATH_MAX];
+    struct stat st;
+    link_watch = -1;
+    if (!pac_config_path(NULL, "pacpaper", 1, path, sizeof path) || lstat(path, &st) != 0 || !S_ISLNK(st.st_mode) || !realpath(path, real)) return;
+    char *slash = strrchr(real, '/');
+    if (!slash || slash == real || snprintf(link_name, sizeof link_name, "%s", slash + 1) >= (int)sizeof link_name) return;
+    *slash = '\0';
+    link_watch = inotify_add_watch(fd, real, IN_CLOSE_WRITE | IN_MOVED_TO | IN_DELETE);
+}
+
 /* A watch on the folder of the user's settings (the file is replaced, not written in place, so the folder is watched). */
 static int watch_config(void) {
     int fd = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
@@ -271,7 +287,8 @@ static int watch_config(void) {
     char *slash = strrchr(path, '/');
     if (slash) *slash = '\0';
     mkdir(path, 0700);   /* the window writes there; not the same folder as before if it was not there */
-    inotify_add_watch(fd, path, IN_CLOSE_WRITE | IN_MOVED_TO | IN_DELETE);
+    own_watch = inotify_add_watch(fd, path, IN_CLOSE_WRITE | IN_MOVED_TO | IN_DELETE);
+    watch_link(fd);
     return fd;
 }
 
@@ -279,6 +296,10 @@ int main(int argc, char **argv) {
     if (argc > 1) {
         fprintf(stderr, "usage: pacpaper\nThe wallpaper, read from pacpaper.conf (see README.md); pacpaperconf changes it.\n");
         return strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0 ? 0 : 2;
+    }
+    if (!paper_lock()) {   /* a success: a service that finds one running must not be restarted for it */
+        fprintf(stderr, "pacpaper: it is already running\n");
+        return 0;
     }
     load_config();
     display = wl_display_connect(NULL);
@@ -320,12 +341,14 @@ int main(int argc, char **argv) {
             while ((got = read(watch, buf, sizeof buf)) > 0)
                 for (char *p = buf; p < buf + got;) {
                     const struct inotify_event *e = (const struct inotify_event *)p;
-                    if (e->len && strcmp(e->name, "pacpaper.conf") == 0) reload = 1;
+                    if (e->len && ((e->wd == own_watch && strcmp(e->name, "pacpaper.conf") == 0) ||
+                                   (e->wd == link_watch && strcmp(e->name, link_name) == 0))) reload = 1;
                     p += sizeof *e + e->len;
                 }
         }
         if (reload) {
             reload = 0;
+            if (watch >= 0) watch_link(watch);   /* the link may be new, or point elsewhere */
             load_config();
             draw_all();
         }

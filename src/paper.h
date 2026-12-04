@@ -47,9 +47,30 @@ bool paper_color_parse(const char *text, uint32_t *rgb);
 bool paper_picker_parse(const char *text, uint32_t *rgb);
 /* The wallpaper as a path: "~/" is the home folder. False if it does not fit. */
 bool paper_path_expand(const char *value, char *out, size_t size);
+/* One wallpaper program for each Wayland display, held by a lock in $XDG_RUNTIME_DIR. paper_lock takes it for as long
+ * as this process lives: false only if another process has it. paper_running asks, without taking it. */
+bool paper_lock(void);
+bool paper_running(void);
+
+/* A name in a folder, and the list of the first `max` of them: folders first, then by name. */
+typedef struct { char name[256]; bool dir; } PaperName;
+/* Puts a name where it belongs in list (n names, room for max): the new n. *cut is set if a name had to be left out. */
+int paper_list_add(PaperName *list, int n, int max, const char *name, bool dir, bool *cut);
+
+/* Sets base ("wallpaper", "mode", "color"; value NULL: removes it) for the monitor `screen`, or for every monitor
+ * (NULL): then the monitors in `connected` that conf gives their own base lose it, so that the new value shows. */
+bool paper_conf_write(const char *path, const PaperConfig *conf, const char *screen, const char *base, const char *value,
+                      char connected[][PAPER_NAME_MAX + 1], int nconnected);
+
+/* Whether a value can be written to the settings file and read back: no newline, and no "#" that would start a comment
+ * (at its start, or after a space or tab). */
+bool paper_value_ok(const char *value);
+
 /* The value of key in the settings file at path set to value (NULL: the line is removed): the line is replaced where it
  * is, or added at the end, and nothing else in the file changes (its comments stay). A file that is not there is made.
- * False, with the file untouched, if the file cannot be read, is too large, or key or value has a newline. */
+ * A symbolic link is followed (what it points to is rewritten) and a file keeps its mode.
+ * False, with the file untouched, if the file cannot be read, is too large, key has a newline or "=", or the value is
+ * not paper_value_ok. */
 bool paper_conf_set(const char *path, const char *key, const char *value);
 
 #endif

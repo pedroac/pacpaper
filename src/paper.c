@@ -4,10 +4,14 @@
 #include "atomic_file.h"
 #include <ctype.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 void paper_config_init(PaperConfig *c) {
     memset(c, 0, sizeof(*c));
@@ -103,14 +107,95 @@ void paper_config_for(const PaperConfig *c, const char *output, PaperSetting *ou
     }
 }
 
+static int lock_open(void) {
+    const char *dir = getenv("XDG_RUNTIME_DIR"), *display = getenv("WAYLAND_DISPLAY");
+    if (!dir || dir[0] != '/') return -1;
+    if (!display || !*display) display = "wayland-0";
+    const char *slash = strrchr(display, '/');
+    char path[PATH_MAX];
+    int n = snprintf(path, sizeof path, "%s/pacpaper-%s.lock", dir, slash ? slash + 1 : display);
+    if (n < 0 || (size_t)n >= sizeof path) return -1;
+    return open(path, O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK, 0600);
+}
+
+bool paper_lock(void) {
+    int fd = lock_open();
+    if (fd < 0) return true;   /* nowhere to keep a lock: better a wallpaper than none */
+    struct flock l = { .l_type = F_WRLCK, .l_whence = SEEK_SET };
+    if (fcntl(fd, F_SETLK, &l) == 0 || (errno != EACCES && errno != EAGAIN)) return true;   /* fd stays open: it holds the lock */
+    close(fd);
+    return false;
+}
+
+bool paper_running(void) {
+    int fd = lock_open();
+    if (fd < 0) return false;
+    struct flock l = { .l_type = F_WRLCK, .l_whence = SEEK_SET };
+    bool held = fcntl(fd, F_GETLK, &l) == 0 && l.l_type != F_UNLCK;
+    close(fd);
+    return held;
+}
+
+int paper_list_add(PaperName *list, int n, int max, const char *name, bool dir, bool *cut) {
+    int at = 0;
+    while (at < n && (list[at].dir != dir ? list[at].dir : strcasecmp(list[at].name, name) <= 0)) at++;
+    if (n == max) *cut = true;
+    if (at >= max) return n;
+    if (n == max) n--;   /* the last one makes room */
+    memmove(&list[at + 1], &list[at], (size_t)(n - at) * sizeof list[0]);
+    snprintf(list[at].name, sizeof list[at].name, "%s", name);
+    list[at].dir = dir;
+    return n + 1;
+}
+
+/* Whether the monitor has a base of its own. */
+static bool has_own(const PaperConfig *c, const char *output, const char *base) {
+    for (int i = 0; i < c->count; i++) {
+        if (strcmp(c->out[i].name, output) != 0) continue;
+        const PaperSetting *s = &c->out[i].s;
+        if (strcmp(base, "wallpaper") == 0) return s->wallpaper[0] != '\0';
+        return strcmp(base, "mode") == 0 ? s->has_mode : s->has_color;
+    }
+    return false;
+}
+
+static bool set_for(const char *path, const char *screen, const char *base, const char *value) {
+    char key[PAPER_NAME_MAX + 16];
+    int n = screen ? snprintf(key, sizeof key, "%s.%s", base, screen) : snprintf(key, sizeof key, "%s", base);
+    return n > 0 && (size_t)n < sizeof key && paper_conf_set(path, key, value);
+}
+
+bool paper_conf_write(const char *path, const PaperConfig *conf, const char *screen, const char *base, const char *value,
+                      char connected[][PAPER_NAME_MAX + 1], int nconnected) {
+    if (!set_for(path, screen, base, value)) return false;
+    for (int i = 0; !screen && i < nconnected; i++)
+        if (has_own(conf, connected[i], base) && !set_for(path, connected[i], base, NULL)) return false;
+    return true;
+}
+
+bool paper_value_ok(const char *value) {
+    if (value[0] == '#' || strpbrk(value, "\r\n")) return false;
+    for (const char *p = value; (p = strchr(p + (*p != '\0'), '#'));)
+        if (isspace((unsigned char)p[-1])) return false;
+    return true;
+}
+
 bool paper_conf_set(const char *path, const char *key, const char *value) {
-    if (strpbrk(key, "\r\n=") || (value && strpbrk(value, "\r\n#"))) return false;   /* a "#" would start a comment: the value would be lost */
+    if (strpbrk(key, "\r\n=") || (value && !paper_value_ok(value))) return false;
+    char real[PATH_MAX];
+    struct stat link;
+    if (lstat(path, &link) == 0 && S_ISLNK(link.st_mode)) {   /* a link (dotfiles): it stays, what it points to is rewritten */
+        if (!realpath(path, real)) return false;
+        path = real;
+    }
+    mode_t mode = 0;
     char *old = NULL;
     size_t len = 0;
     FILE *f = fopen(path, "re");
     if (f) {
         struct stat st;
         if (fstat(fileno(f), &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > PAPER_CONF_MAX) { fclose(f); return false; }
+        mode = st.st_mode & 0777;
         old = malloc((size_t)st.st_size + 1);
         if (!old) { fclose(f); return false; }
         len = fread(old, 1, (size_t)st.st_size, f);
@@ -151,6 +236,7 @@ bool paper_conf_set(const char *path, const char *key, const char *value) {
         o += (size_t)sprintf(out + o, "%s = %s\n", key, value);
     }
     bool ok = atomic_write(path, out, o);
+    if (ok && mode) ok = chmod(path, mode) == 0;   /* atomic_write makes a private file */
     free(old);
     free(out);
     return ok;

@@ -1,5 +1,6 @@
 /* Unit tests: the settings, the pictures, the drawing and the wallhaven answers. No display, no network. */
 #define _GNU_SOURCE
+#include "config_file.h"
 #include "haven.h"
 #include "image.h"
 #include "paper.h"
@@ -8,6 +9,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <png.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
 #include <jpeglib.h>
 #include <unistd.h>
 #include <webp/encode.h>
@@ -284,6 +287,103 @@ static void test_conf_set(void) {
     rmdir(dir);
 }
 
+static void test_conf_link_and_hash(void) {
+    char dir[] = "/tmp/pacpaper-test-XXXXXX", path[128], target[128];
+    CHECK(mkdtemp(dir) != NULL);
+    snprintf(path, sizeof path, "%s/pacpaper.conf", dir);
+    snprintf(target, sizeof target, "%s/dotfile", dir);
+    CHECK(paper_conf_set(path, "wallpaper", "/photo#2.jpg"));                /* a "#" inside a word is no comment */
+    CHECK(strcmp(slurp(path), "wallpaper = /photo#2.jpg\n") == 0);
+    PaperConfig read;
+    paper_config_init(&read);
+    CHECK(pac_config_load_file("test", path, paper_config_handler, &read) == 0);
+    CHECK(strcmp(read.global.wallpaper, "/photo#2.jpg") == 0);               /* and it is read back whole */
+    CHECK(!paper_conf_set(path, "wallpaper", "/a #2.jpg"));
+    CHECK(!paper_conf_set(path, "wallpaper", "/a\t#2.jpg"));
+    CHECK(paper_value_ok("") && !paper_value_ok("#"));
+    CHECK(rename(path, target) == 0 && symlink(target, path) == 0 && chmod(target, 0644) == 0);
+    CHECK(paper_conf_set(path, "mode", "fill"));
+    struct stat st;
+    CHECK(lstat(path, &st) == 0 && S_ISLNK(st.st_mode));                     /* the link stays */
+    CHECK(stat(target, &st) == 0 && (st.st_mode & 0777) == 0644);
+    CHECK(strstr(slurp(target), "mode = fill") != NULL);
+    unlink(target);
+    CHECK(!paper_conf_set(path, "mode", "fill"));                             /* a link to nothing is left alone */
+    CHECK(lstat(path, &st) == 0 && S_ISLNK(st.st_mode));
+    unlink(path);
+    rmdir(dir);
+}
+
+static void test_conf_all_screens(void) {
+    char dir[] = "/tmp/pacpaper-test-XXXXXX", path[128];
+    CHECK(mkdtemp(dir) != NULL);
+    snprintf(path, sizeof path, "%s/pacpaper.conf", dir);
+    FILE *f = fopen(path, "w");
+    fputs("wallpaper.DP-1 = /one.png\nmode.DP-1 = center\nwallpaper.HDMI-1 = /away.png\n", f);
+    fclose(f);
+    PaperConfig c;
+    paper_config_init(&c);
+    CHECK(paper_config_handler("wallpaper.DP-1", "/one.png", &c) && paper_config_handler("mode.DP-1", "center", &c));
+    CHECK(paper_config_handler("wallpaper.HDMI-1", "/away.png", &c));
+    char mon[2][PAPER_NAME_MAX + 1] = { "DP-1", "DP-2" };
+    CHECK(paper_conf_write(path, &c, NULL, "wallpaper", "/all.png", mon, 2));
+    const char *now = slurp(path);
+    CHECK(strstr(now, "wallpaper.DP-1") == NULL && strstr(now, "wallpaper = /all.png") != NULL);
+    CHECK(strstr(now, "mode.DP-1") != NULL && strstr(now, "wallpaper.HDMI-1") != NULL);   /* other keys, and monitors that are away */
+    CHECK(paper_conf_write(path, &c, "DP-2", "wallpaper", "/two.png", mon, 2));
+    CHECK(strstr(slurp(path), "wallpaper.DP-2 = /two.png") != NULL);
+    unlink(path);
+    rmdir(dir);
+}
+
+/* pacpaperconf runs the program that "color_picker" names: no settings file of the current folder may be one it reads. */
+static void test_no_folder_settings(void) {
+    char path[300];
+    CHECK(!pac_config_path(NULL, "pacpaperconf", 2, path, sizeof path));
+}
+
+static void test_list(void) {
+    PaperName l[3];
+    bool cut = false;
+    int n = paper_list_add(l, 0, 3, "c.png", false, &cut);
+    n = paper_list_add(l, n, 3, "B.png", false, &cut);
+    n = paper_list_add(l, n, 3, "d.png", false, &cut);
+    CHECK(n == 3 && !cut && strcmp(l[0].name, "B.png") == 0 && strcmp(l[2].name, "d.png") == 0);
+    n = paper_list_add(l, n, 3, "z", true, &cut);                              /* a folder that comes late is kept */
+    CHECK(n == 3 && cut && l[0].dir && strcmp(l[0].name, "z") == 0 && strcmp(l[2].name, "c.png") == 0);
+    n = paper_list_add(l, n, 3, "y.png", false, &cut);
+    CHECK(n == 3 && strcmp(l[2].name, "c.png") == 0);
+}
+
+static void test_lock(void) {
+    char dir[] = "/tmp/pacpaper-test-XXXXXX", path[128];
+    CHECK(mkdtemp(dir) != NULL);
+    setenv("XDG_RUNTIME_DIR", dir, 1);
+    setenv("WAYLAND_DISPLAY", "wayland-test", 1);
+    CHECK(!paper_running());
+    int up[2], down[2];
+    CHECK(pipe(up) == 0 && pipe(down) == 0);
+    fflush(NULL);
+    pid_t child = fork();
+    if (child == 0) {   /* the first wallpaper program: it holds the lock until told to go */
+        close(down[1]);
+        char ok = paper_lock();
+        if (write(up[1], &ok, 1) == 1 && read(down[0], &ok, 1) < 0) {}
+        _exit(0);
+    }
+    char ok = 0;
+    CHECK(read(up[0], &ok, 1) == 1 && ok);
+    CHECK(paper_running());
+    CHECK(!paper_lock());
+    close(down[1]);
+    waitpid(child, NULL, 0);
+    CHECK(!paper_running());                                                    /* gone with its process, the file stays */
+    close(up[0]); close(up[1]); close(down[0]);
+    snprintf(path, sizeof path, "%s/pacpaper-wayland-test.lock", dir);
+    unlink(path);
+    rmdir(dir);
+}
+
 static void test_haven(void) {
     char url[512];
     CHECK(haven_search_url("earth nasa", 1920, 1080, NULL, url, sizeof url));
@@ -341,6 +441,11 @@ static void test_haven(void) {
 int main(void) {
     test_settings();
     test_conf_set();
+    test_conf_link_and_hash();
+    test_conf_all_screens();
+    test_list();
+    test_no_folder_settings();
+    test_lock();
     test_image();
     test_edge();
     test_mode();

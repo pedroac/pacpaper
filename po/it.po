@@ -249,3 +249,12 @@ msgstr "%s: impossibile contattare il server vocale, non verrà detto nulla\n"
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert non è installato, quindi le icone SVG non vengono mostrate\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "Spiacenti, questa immagine non può essere usata finché il nome o la cartella contiene uno spazio seguito da #."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "Non ci sta tutto il contenuto di questa cartella: sono mostrati solo i primi %d."

@@ -249,3 +249,12 @@ msgstr "%s: تعذّر الاتصال بخادم الكلام، لذا لن يُ
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert غير مثبّت، لذلك لا تُعرض أيقونات SVG\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "عذرًا، لا يمكن استخدام هذه الصورة ما دام في اسمها أو اسم مجلدها مسافة يتبعها #."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "لا يتسع العرض لكل ما في هذا المجلد: تُعرض العناصر الأولى فقط، وعددها %d."

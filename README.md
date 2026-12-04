@@ -7,7 +7,7 @@ The wallpaper for Wayland compositors with `wlr-layer-shell`, and a small window
   every monitor or for one. It looks like the windows of [paconf](../paconf).
 
 ```
-make                  # builds pacpaper and pacpaperconf (they need ../pacommon and ../paconf: PACOMMON=, PACONF=)
+make                  # builds both (needs pacommon: git submodule update --init, or ../pacommon, or PACOMMON=)
 make test             # unit tests, no display and no network; make sanitize runs them under ASan and UBSan
 make install          # PREFIX=/usr/local, DESTDIR=; keeps a pacpaper.conf that is already there
 pacpaper &            # (start it with the session)  then:  pacpaperconf
@@ -45,18 +45,22 @@ Made to need no explanation. It shows your wallpaper now, and three ways to chan
   color that [wallhaven](https://wallhaven.cc) gives for it behind it. The search asks for pictures of your
   screen's size.
 
-With several screens, **Which screen?** chooses all of them or one. If pacpaper is not running, pacpaperconf starts it.
+With several screens, **Which screen?** chooses all of them or one; a choice for all of them replaces what a connected
+screen had of its own. A folder with more than 150 entries shows the first ones, folders first (`PAPER_BROWSE_MAX`).
+If pacpaper is not running, pacpaperconf starts it. Only one pacpaper runs on a display: another one ends at once.
 
 ## What it stores, and what it sends
 
 - Settings: `~/.config/pac/pacpaper.conf`. Pictures chosen on wallhaven: `~/.local/share/pacpaper/`. Small
   previews of the results: `~/.cache/pacpaper/` (delete it whenever you like). `$XDG_RUNTIME_DIR/pacpaper-outputs`
-  lists the monitors and their sizes, for the window.
+  lists the monitors and their sizes, for the window, and
+  `$XDG_RUNTIME_DIR/pacpaper-DISPLAY.lock` tells whether pacpaper is running.
 - Color picker: the "Pick another color…" button runs **pacolor** and uses the color it prints (`#rrggbb` or
   `#rrggbbaa`; nothing printed means cancelled). To use another program, set `color_picker = command args` in
   `~/.config/pac/pacpaperconf.conf` (split at spaces, no shell).
-- pacpaper uses no network. pacpaperconf runs **curl** (HTTPS only) to `wallhaven.cc` **only when you press
-  Search or click a result**; what it sends is the words you typed and the size and color asked for.
+- pacpaper uses no network. pacpaperconf runs **curl** (HTTPS only) to wallhaven **only when you open
+  "Pictures online"** (the popular pictures), **press Search or click a result**. A search sends the words you typed and
+  the size and color asked for; then the small previews, or the picture you clicked, are fetched.
 - pacpaper keeps nothing in memory but the settings: a picture is read, drawn and freed.
 
 ## Limits

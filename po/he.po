@@ -249,3 +249,12 @@ msgstr "%s: לא ניתן להתחבר לשרת הדיבור, ולכן לא יו
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: rsvg-convert אינו מותקן, ולכן סמלי SVG אינם מוצגים\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "מצטערים, אי אפשר להשתמש בתמונה הזו כל עוד בשמה או בשם התיקייה שלה יש רווח ואחריו #."
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "לא הכול בתיקייה הזו נכנס: מוצגים רק %d הפריטים הראשונים."

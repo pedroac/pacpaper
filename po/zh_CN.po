@@ -249,3 +249,12 @@ msgstr "%s：无法连接语音服务器，因此不会朗读\n"
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: 未安装 rsvg-convert，因此不显示 SVG 图标\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "抱歉，当图片名称或文件夹中含有空格后跟 # 时，无法使用此图片。"
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "此文件夹内容过多：仅显示前 %d 项。"

@@ -67,7 +67,6 @@ typedef struct {
     int nmon;
     char mon[PAPER_MAX_OUTPUTS][PAPER_NAME_MAX + 1];
     int mon_w[PAPER_MAX_OUTPUTS], mon_h[PAPER_MAX_OUTPUTS];   /* 0 when pacpaper has not said */
-    bool daemon_known;                                          /* pacpaper has written its monitors: it is running */
     bool spawned;                                               /* we started it */
     int target;               /* 0: every monitor, n: monitor n - 1 */
     int source;               /* SRC_*: only its controls are shown */
@@ -84,6 +83,7 @@ typedef struct {
     char home[PAPER_PATH_MAX + 1], dir[PAPER_PATH_MAX + 1];
     Entry ent[PAPER_BROWSE_MAX];
     int nent, want;           /* want: a picture in view that has no small copy yet (-1: none) */
+    bool cut;                 /* the folder has more than is listed */
 
     /* "Online pictures" */
     Field query;
@@ -94,6 +94,8 @@ typedef struct {
     cairo_surface_t *thumb_surface[HAVEN_RESULTS_MAX];
     Job search, thumbs, download, pick;   /* pick: the color picker */
     int picking;              /* the result being downloaded, -1 for none */
+    /* the monitor that the download and the color picker were started for ("": all): another may be chosen meanwhile */
+    char download_screen[PAPER_NAME_MAX + 1], pick_screen[PAPER_NAME_MAX + 1];
 
     char msg[200];
     int level;
@@ -143,7 +145,7 @@ static bool user_conf_path(char *out, size_t size) { return pac_config_path(NULL
 
 static void load_conf(Conf *c) {
     paper_config_init(&c->conf);
-    for (int which = 0; which < PAC_CONFIG_LOCATIONS_NO_CWD; which++) {
+    for (int which = 0; which < PAC_CONFIG_LOCATIONS; which++) {
         char path[PAC_FILE_PATH_MAX];
         if (pac_config_path(NULL, "pacpaper", which, path, sizeof path)) pac_config_load_file("pacpaper", path, paper_config_handler, &c->conf);
     }
@@ -151,19 +153,21 @@ static void load_conf(Conf *c) {
 
 /* The names come from the compositor; the sizes from pacpaper, which writes them where we can read (see pacpaper.c). */
 static void load_monitors(Conf *c) {
+    char chosen[PAPER_NAME_MAX + 1] = "";
+    if (c->target > 0) snprintf(chosen, sizeof chosen, "%s", c->mon[c->target - 1]);
+    c->target = 0;
     c->nmon = win_output_count(c->k.win);
     if (c->nmon > PAPER_MAX_OUTPUTS) c->nmon = PAPER_MAX_OUTPUTS;
     for (int i = 0; i < c->nmon; i++) {
         snprintf(c->mon[i], sizeof c->mon[i], "%s", win_output_name(c->k.win, i));
         c->mon_w[i] = c->mon_h[i] = 0;
+        if (c->nmon > 1 && strcmp(c->mon[i], chosen) == 0) c->target = i + 1;   /* the same monitor, wherever it is now */
     }
     const char *dir = getenv("XDG_RUNTIME_DIR");
     char path[PAC_FILE_PATH_MAX], line[PAPER_NAME_MAX + 32];
-    c->daemon_known = false;
     if (!dir || snprintf(path, sizeof path, "%s/pacpaper-outputs", dir) >= (int)sizeof path) return;
     FILE *f = fopen(path, "re");
     if (!f) return;
-    c->daemon_known = true;
     while (fgets(line, sizeof line, f)) {
         char *sp = strrchr(line, ' ');
         int w, h;
@@ -175,9 +179,19 @@ static void load_monitors(Conf *c) {
     fclose(f);
 }
 
+/* Whether the compositor's monitors are no longer the ones listed. */
+static bool monitors_changed(const Conf *c) {
+    int n = win_output_count(c->k.win);
+    if (n > PAPER_MAX_OUTPUTS) n = PAPER_MAX_OUTPUTS;
+    if (n != c->nmon) return true;
+    for (int i = 0; i < n; i++)
+        if (strncmp(c->mon[i], win_output_name(c->k.win, i), PAPER_NAME_MAX) != 0) return true;
+    return false;
+}
+
 /* The wallpaper program is started for the person: they should not have to know there is one. */
 static void ensure_wallpaper_program(Conf *c) {
-    if (c->daemon_known || c->spawned) return;
+    if (c->spawned || paper_running()) return;
     c->spawned = true;
     char *argv[] = { "pacpaper", NULL };
     job_spawn_detached(argv);
@@ -190,7 +204,7 @@ static void apply_service(Conf *c) {
     c->spawned = true;
     char *argv[] = { "sh", "-c",
         "if systemctl --user is-active --quiet pacpaper.service; then systemctl --user restart pacpaper.service; "
-        "else systemctl --user enable --now pacpaper.service || pgrep -x pacpaper >/dev/null || pacpaper; fi", NULL };
+        "else systemctl --user enable --now pacpaper.service || pacpaper; fi", NULL };
     job_spawn_detached(argv);
 }
 
@@ -205,20 +219,16 @@ static void target_size(const Conf *c, int *w, int *h) {
     }
 }
 
-/* The key of a setting for the target: "mode", or "mode.DP-1". */
-static bool setting_key(const Conf *c, const char *base, char *out, size_t size) {
-    int n = c->target > 0 ? snprintf(out, size, "%s.%s", base, c->mon[c->target - 1]) : snprintf(out, size, "%s", base);
-    return n > 0 && (size_t)n < size;
-}
-
-static bool write_setting(Conf *c, const char *base, const char *value) {
-    char key[PAPER_NAME_MAX + 16], path[PAC_FILE_PATH_MAX];
-    if (!setting_key(c, base, key, sizeof key) || !user_conf_path(path, sizeof path)) return false;
+/* screen: a monitor's name, or NULL for all of them. */
+static bool write_setting(Conf *c, const char *screen, const char *base, const char *value) {
+    char path[PAC_FILE_PATH_MAX];
+    if (!user_conf_path(path, sizeof path)) return false;
     char *slash = strrchr(path, '/');
     *slash = '\0';
     bool dir = make_dirs(path);
     *slash = '/';
-    return dir && paper_conf_set(path, key, value);
+    load_conf(c);
+    return dir && paper_conf_write(path, &c->conf, screen, base, value, c->mon, c->nmon);
 }
 
 /* What is on the screen now: a small copy of it, to show. */
@@ -254,6 +264,7 @@ static void finish_apply(Conf *c, bool ok, const char *what) {
 /* One of the person's own pictures: how it is shown is decided for them (paper_choose_mode). A picture that is put in the
  * middle gets the average of the colors along its edges behind it. */
 static void use_picture(Conf *c, const char *path) {
+    if (!paper_value_ok(path)) { say(c, LV_WARN, "%s", _("Sorry, this picture cannot be used while its name or folder has a space followed by #.")); return; }
     Image img;
     if (!image_load(path, &img)) { say(c, LV_WARN, "%s", _("Sorry, that picture cannot be opened.")); return; }
     int sw, sh;
@@ -262,23 +273,25 @@ static void use_picture(Conf *c, const char *path) {
     uint32_t edge = 0;
     bool centered = c->mode == PAPER_CENTER, suggest = centered && image_edge_average(&img, &edge);
     image_free(&img);
-    bool ok = write_setting(c, "wallpaper", path) && write_setting(c, "mode", centered ? "center" : "fill");
+    const char *screen = target_name(c);
+    bool ok = write_setting(c, screen, "wallpaper", path) && write_setting(c, screen, "mode", centered ? "center" : "fill");
     if (ok && suggest) {
         char value[8];
         hex(edge, value);
-        ok = write_setting(c, "color", value);
+        ok = write_setting(c, screen, "color", value);
     }
     finish_apply(c, ok, centered ? _("This picture is small, so it is in the middle on a matching background.") : _("Done! This is your wallpaper now."));
 }
 
 /* A picture from the internet that has been saved: its first color goes behind it. */
 static void use_downloaded(Conf *c, int i, const char *path) {
+    const char *screen = c->download_screen[0] ? c->download_screen : NULL;
     c->mode = PAPER_FILL;   /* they are asked for in the size of the screen */
-    bool ok = write_setting(c, "wallpaper", path) && write_setting(c, "mode", "fill");
+    bool ok = write_setting(c, screen, "wallpaper", path) && write_setting(c, screen, "mode", "fill");
     if (ok && c->res[i].ncolors > 0) {
         char value[8];
         hex(c->res[i].colors[0], value);
-        ok = write_setting(c, "color", value);
+        ok = write_setting(c, screen, "color", value);
     }
     finish_apply(c, ok, _("Done! This is your wallpaper now."));
 }
@@ -299,6 +312,7 @@ static void start_pick(Conf *c) {
         say(c, LV_ERROR, "%s", _("Sorry, the color picker could not be started. Is it installed?"));
         return;
     }
+    snprintf(c->pick_screen, sizeof c->pick_screen, "%s", c->target > 0 ? target_name(c) : "");
     say(c, LV_IDLE, "%s", _("Choose a color in the other window."));
 }
 
@@ -310,12 +324,16 @@ static void pick_done(Conf *c, bool ok) {
     }
     char value[8];
     hex(rgb, value);
-    finish_apply(c, write_setting(c, "wallpaper", value), _("Done! This is your wallpaper now."));
+    finish_apply(c, write_setting(c, c->pick_screen[0] ? c->pick_screen : NULL, "wallpaper", value), _("Done! This is your wallpaper now."));
 }
 
 /* A monitor goes back to what is set for every monitor. */
 static void reset_target(Conf *c) {
-    bool ok = write_setting(c, "wallpaper", NULL) && write_setting(c, "mode", NULL) && write_setting(c, "color", NULL);
+    const char *screen = target_name(c);
+    if (!screen) return;
+    char name[PAPER_NAME_MAX + 1];
+    snprintf(name, sizeof name, "%s", screen);
+    bool ok = write_setting(c, name, "wallpaper", NULL) && write_setting(c, name, "mode", NULL) && write_setting(c, name, "color", NULL);
     finish_apply(c, ok, _("This screen now has the same wallpaper as the others."));
 }
 
@@ -326,12 +344,6 @@ static bool picture_name(const char *name) {
     return dot && (strcasecmp(dot, ".png") == 0 || strcasecmp(dot, ".jpg") == 0 || strcasecmp(dot, ".jpeg") == 0 || strcasecmp(dot, ".webp") == 0);
 }
 
-static int entry_order(const void *a, const void *b) {
-    const Entry *x = a, *y = b;
-    if (x->dir != y->dir) return x->dir ? -1 : 1;
-    return strcasecmp(x->name, y->name);
-}
-
 static void free_entries(Conf *c) {
     for (int i = 0; i < c->nent; i++) {
         if (c->ent[i].surface) cairo_surface_destroy(c->ent[i].surface);
@@ -340,28 +352,33 @@ static void free_entries(Conf *c) {
     c->nent = 0;
 }
 
-/* The pictures and folders of a folder. */
+/* The pictures and folders of a folder: if there are too many, the first ones, folders first. */
 static void browse_open(Conf *c, const char *dir) {
+    static PaperName list[PAPER_BROWSE_MAX];
+    int count = 0;
     free_entries(c);
     snprintf(c->dir, sizeof c->dir, "%s", dir);
     c->want = -1;
+    c->cut = false;
     c->k.sc.scroll = 0;
     DIR *d = opendir(dir);
     struct dirent *e;
-    while (d && (e = readdir(d)) && c->nent < PAPER_BROWSE_MAX) {
-        if (e->d_name[0] == '.' || strlen(e->d_name) >= sizeof c->ent[0].name) continue;
+    while (d && (e = readdir(d))) {
+        if (e->d_name[0] == '.' || strlen(e->d_name) >= sizeof list[0].name) continue;
         char path[PAPER_PATH_MAX + 300];
         struct stat st;
         if (snprintf(path, sizeof path, "%s/%s", dir, e->d_name) >= (int)sizeof path || stat(path, &st) != 0) continue;
         bool isdir = S_ISDIR(st.st_mode);
         if (!isdir && !(S_ISREG(st.st_mode) && picture_name(e->d_name))) continue;
-        Entry *n = &c->ent[c->nent++];
-        memset(n, 0, sizeof *n);
-        snprintf(n->name, sizeof n->name, "%s", e->d_name);
-        n->dir = isdir;
+        count = paper_list_add(list, count, PAPER_BROWSE_MAX, e->d_name, isdir, &c->cut);
     }
     if (d) closedir(d);
-    qsort(c->ent, (size_t)c->nent, sizeof c->ent[0], entry_order);
+    for (; c->nent < count; c->nent++) {
+        Entry *n = &c->ent[c->nent];
+        memset(n, 0, sizeof *n);
+        memcpy(n->name, list[c->nent].name, sizeof n->name);
+        n->dir = list[c->nent].dir;
+    }
     c->k.dirty = true;
 }
 
@@ -403,7 +420,7 @@ static void browse_load_one(Conf *c) {
 
 /* ---- online pictures (curl) ---- */
 
-static const char *const CURL_COMMON[] = { "curl", "-sS", "-f", "-L", "--max-redirs", "3", "--proto", "=https", "--proto-redir", "=https" };
+static const char *const CURL_COMMON[] = { "curl", "-sS", "-g", "-f", "-L", "--max-redirs", "3", "--proto", "=https", "--proto-redir", "=https" };
 #define NCOMMON ((int)(sizeof CURL_COMMON / sizeof CURL_COMMON[0]))
 
 static void free_thumbs(Conf *c) {
@@ -414,9 +431,27 @@ static void free_thumbs(Conf *c) {
     }
 }
 
+/* Thumbnails arrive as "ID.part": once curl has ended by itself (it removes what failed) they are whole and get their
+ * name; after a curl that was stopped, they are thrown away. */
+static void settle_thumbs(Conf *c, const char *dir, bool keep) {
+    for (int i = 0; i < c->nres; i++) {
+        char done[PAC_FILE_PATH_MAX], part[PAC_FILE_PATH_MAX];
+        if (snprintf(done, sizeof done, "%s/%s", dir, c->res[i].id) >= (int)sizeof done ||
+            snprintf(part, sizeof part, "%s/%s.part", dir, c->res[i].id) >= (int)sizeof part) continue;
+        if (!keep || rename(part, done) != 0) unlink(part);
+    }
+}
+
+static void stop_thumbs(Conf *c) {
+    char dir[PAC_FILE_PATH_MAX];
+    if (!job_running(&c->thumbs)) return;
+    job_kill(&c->thumbs);
+    if (app_dir(paths_cache, dir, sizeof dir)) settle_thumbs(c, dir, false);
+}
+
 static void start_search(Conf *c) {
     if (job_running(&c->download)) return;
-    job_kill(&c->thumbs);
+    stop_thumbs(c);
     job_kill(&c->search);
     load_monitors(c);
     int w, h;
@@ -454,10 +489,14 @@ static void start_thumbs(Conf *c) {
     snprintf(timeout, sizeof timeout, "%d", HAVEN_SEARCH_SECONDS * 3);
     int n = 0, need = 0;
     for (int i = 0; i < NCOMMON; i++) argv[n++] = (char *)CURL_COMMON[i];
-    argv[n++] = "--parallel"; argv[n++] = "--max-time"; argv[n++] = timeout; argv[n++] = "--max-filesize"; argv[n++] = "4194304";
+    argv[n++] = "--remove-on-error"; argv[n++] = "--parallel"; argv[n++] = "--max-time"; argv[n++] = timeout; argv[n++] = "--max-filesize"; argv[n++] = "4194304";
     for (int i = 0; i < c->nres; i++) {
         if (snprintf(paths[i], sizeof paths[i], "%s/%s", dir, c->res[i].id) >= (int)sizeof paths[i]) continue;
         if (access(paths[i], R_OK) == 0) continue;   /* seen before */
+        size_t len = strlen(paths[i]);
+        if (len + sizeof ".part" > sizeof paths[i]) continue;
+        memcpy(paths[i] + len, ".part", sizeof ".part");
+        unlink(paths[i]);   /* a left-over of a crash must not pass for a new one */
         argv[n++] = "-o"; argv[n++] = paths[i]; argv[n++] = c->res[i].thumb;
         need++;
     }
@@ -480,6 +519,7 @@ static void start_download(Conf *c, int i) {
     argv[n++] = "-o"; argv[n++] = part; argv[n++] = c->res[i].path; argv[n] = NULL;
     if (!job_start(&c->download, argv, NULL, false, (HAVEN_DOWNLOAD_SECONDS + 5) * 1000LL)) { say(c, LV_ERROR, "%s", _("Sorry, getting pictures needs the program curl, and it is not installed.")); return; }
     c->picking = i;
+    snprintf(c->download_screen, sizeof c->download_screen, "%s", c->target > 0 ? target_name(c) : "");
     say(c, LV_IDLE, "%s", _("Getting your picture…"));
 }
 
@@ -541,7 +581,7 @@ static void activate(Conf *c, int kind, int index) {
     case H_PRESET: {
         char value[8];
         hex((uint32_t)strtoul(PRESETS[index], NULL, 16), value);
-        finish_apply(c, write_setting(c, "wallpaper", value), _("Done! This is your wallpaper now."));
+        finish_apply(c, write_setting(c, target_name(c), "wallpaper", value), _("Done! This is your wallpaper now."));
         break;
     }
     default: break;
@@ -902,6 +942,12 @@ static void draw(Conf *c) {
             kit_label(k, cr, pad, y + 12 * s, cw, _("There are no pictures in this folder."), false, 14, k->c.dim);
             y += 34 * s;
         }
+        if (c->cut) {
+            char note[160];
+            snprintf(note, sizeof note, _("Not everything in this folder fits: only the first %d are shown."), PAPER_BROWSE_MAX);
+            kit_label(k, cr, pad, y + 12 * s, cw, note, false, 14, k->c.dim);
+            y += 34 * s;
+        }
     }
     y += 12 * s;
     cairo_restore(cr);
@@ -928,7 +974,19 @@ static void check_job(Conf *c, Job *j, void (*done)(Conf *, bool)) {
 static void thumbs_done(Conf *c, bool ok) {
     char dir[PAC_FILE_PATH_MAX];
     (void)ok;   /* some may be there even so */
-    if (app_dir(paths_cache, dir, sizeof dir)) load_thumbs(c, dir);
+    if (!app_dir(paths_cache, dir, sizeof dir)) return;
+    settle_thumbs(c, dir, true);
+    load_thumbs(c, dir);
+}
+
+/* A job past its time limit is stopped, and has failed. */
+static void expire_job(Conf *c, Job *j, void (*done)(Conf *, bool)) {
+    if (!job_running(j) || !j->deadline || job_now_ms() < j->deadline) return;
+    if (j->cap > 0) j->buf[j->len] = '\0';
+    if (j == &c->thumbs) stop_thumbs(c);
+    else job_kill(j);
+    done(c, false);
+    job_reset(j);
 }
 
 int main(void) {
@@ -983,7 +1041,7 @@ int main(void) {
         int wait = kit_speech_timeout(&c->k), rep = win_repeat_timeout(win);
         long long now = job_now_ms();
         Job *jobs[4] = { &c->search, &c->thumbs, &c->download, &c->pick };
-        for (int i = 0; i < 4; i++)   /* a job that does not answer is ended by its own time limit: wake up for it */
+        for (int i = 0; i < 4; i++)   /* a job that does not answer is ended at its time limit (expire_job): wake up for it */
             if (jobs[i]->fd >= 0 && jobs[i]->deadline) {
                 long long left = jobs[i]->deadline - now;
                 if (left < 0) left = 0;
@@ -1000,10 +1058,15 @@ int main(void) {
         check_job(c, &c->thumbs, thumbs_done);
         check_job(c, &c->download, download_done);
         check_job(c, &c->pick, pick_done);
+        expire_job(c, &c->search, search_done);
+        expire_job(c, &c->thumbs, thumbs_done);
+        expire_job(c, &c->download, download_done);
+        expire_job(c, &c->pick, pick_done);
+        if (monitors_changed(c)) { load_monitors(c); show_target(c); }
         if (c->want >= 0 && !(fds[0].revents & POLLIN)) browse_load_one(c);
     }
     job_kill(&c->search);
-    job_kill(&c->thumbs);
+    stop_thumbs(c);
     job_kill(&c->download);
     job_kill(&c->pick);
     free_thumbs(c);

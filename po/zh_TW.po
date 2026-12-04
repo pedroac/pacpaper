@@ -249,3 +249,12 @@ msgstr "%s：無法連線語音伺服器，因此不會朗讀\n"
 #, c-format
 msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
 msgstr "%s: 未安裝 rsvg-convert，因此不顯示 SVG 圖示\n"
+
+#: src/pacpaperconf.c
+msgid "Sorry, this picture cannot be used while its name or folder has a space followed by #."
+msgstr "抱歉，當圖片名稱或資料夾中含有空格後接 # 時，無法使用此圖片。"
+
+#: src/pacpaperconf.c
+#, c-format
+msgid "Not everything in this folder fits: only the first %d are shown."
+msgstr "此資料夾內容過多：僅顯示前 %d 項。"
