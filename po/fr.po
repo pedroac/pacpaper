@@ -1,0 +1,251 @@
+# French translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "Désolé, le fond d'écran n'a pas pu être enregistré."
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "Désolé, cette image ne peut pas être ouverte."
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "Cette image est petite, elle est donc au milieu sur un fond assorti."
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "Voilà ! C'est maintenant votre fond d'écran."
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "Désolé, le sélecteur de couleur n'a pas pu être lancé. Est-il installé ?"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "Choisissez une couleur dans l'autre fenêtre."
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "Aucune couleur n'a été choisie."
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "Cet écran a maintenant le même fond d'écran que les autres."
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "C'est trop long pour une recherche."
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "Désolé, la recherche a besoin du programme curl, qui n'est pas installé."
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "Recherche…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "Désolé, il n'y a pas d'endroit où garder l'image."
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "Désolé, obtenir des images a besoin du programme curl, qui n'est pas installé."
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "Récupération de votre image…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "Désolé, cette image n'a pas pu être téléchargée. Veuillez réessayer."
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "Désolé, aucune image n'a été trouvée. L'ordinateur est-il connecté à internet ?"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "Rien trouvé. Essayez d'autres mots, ou une autre couleur."
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "Cliquez sur une image pour l'utiliser."
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "C'est trop long."
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "Ne peut pas être affichée"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "Rien pour l'instant"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "Fond d'écran"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "Quel écran ?"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "Tous les écrans"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "Écran %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "Votre fond d'écran actuel"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "Rien pour l'instant. Choisissez-en un ci-dessous !"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "Une couleur unie"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "Une image, au milieu"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "Une image, remplissant l'écran"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "Comme les autres écrans"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "Couleurs"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "Mes images"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "Images en ligne"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "Cliquez sur une couleur"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "Choix en cours…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "Choisir une autre couleur…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "Cliquez sur une image de votre ordinateur"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "Que souhaitez-vous voir ?"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "montagnes, espace, chats…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "Rechercher"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "Une couleur que vous aimez (vous pouvez passer)"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "Retour"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "Il n'y a aucune image dans ce dossier."
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s : %s : lecture impossible : %s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "n'est pas un fichier ordinaire"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "trop grand"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "illisible"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s : %s : %s, ignoré\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s : %s:%d : ligne trop longue, ignorée\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s : %s:%d : la ligne contient un octet NUL, ignorée\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s : %s:%d : « clé = valeur » attendu\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s : %s:%d : « %s = %s » ignoré\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s : %s : trop grand, le reste est ignoré\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s : impossible de joindre le serveur vocal, rien ne sera dit\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s : rsvg-convert n'est pas installé, les icônes SVG ne sont donc pas affichées\n"

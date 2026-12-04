@@ -1,0 +1,251 @@
+# Chinese (Traditional) translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "抱歉，無法儲存桌布。"
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "抱歉，無法開啟該圖片。"
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "這張圖片較小，所以放在中間，並配上協調的背景。"
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "完成！這現在是您的桌布。"
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "抱歉，無法啟動取色器。是否已安裝？"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "請在另一個視窗中選擇顏色。"
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "沒有選擇顏色。"
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "這個螢幕現在與其他螢幕使用相同的桌布。"
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "太長了，無法搜尋。"
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "抱歉，搜尋需要 curl 程式，但它沒有安裝。"
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "搜尋中…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "抱歉，沒有地方儲存圖片。"
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "抱歉，取得圖片需要 curl 程式，但它沒有安裝。"
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "正在取得您的圖片…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "抱歉，無法下載該圖片。請再試一次。"
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "抱歉，找不到圖片。電腦已連上網際網路嗎？"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "什麼也沒找到。請試試其他詞語或其他顏色。"
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "點一下圖片即可使用。"
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "太長了。"
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "無法顯示"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "尚無"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "桌布"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "哪個螢幕？"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "所有螢幕"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "螢幕 %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "您目前的桌布"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "尚無。請在下方選擇一個！"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "純色"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "一張圖片，置中"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "一張圖片，填滿螢幕"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "與其他螢幕相同"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "顏色"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "我的圖片"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "線上圖片"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "點一下一種顏色"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "正在選擇…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "選擇其他顏色…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "點一下電腦中的一張圖片"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "您想看什麼？"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "山、太空、貓…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "搜尋"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "您喜歡的顏色（可以略過）"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "返回"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "此資料夾中沒有圖片。"
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s: %s: 無法讀取：%s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "不是一般檔案"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "太大"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "無法讀取"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s: %s: %s，已忽略\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s: %s:%d: 行太長，已忽略\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s: %s:%d: 行中含有 NUL 位元組，已忽略\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s: %s:%d: 應為 \"鍵 = 值\"\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s: %s:%d: 已忽略 \"%s = %s\"\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s: %s: 太大，其餘部分將被忽略\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s：無法連線語音伺服器，因此不會朗讀\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s: 未安裝 rsvg-convert，因此不顯示 SVG 圖示\n"

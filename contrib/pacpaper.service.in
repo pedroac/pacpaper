@@ -1,0 +1,13 @@
+[Unit]
+Description=pacpaper, the wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+ExecStart=@BINDIR@/pacpaper
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

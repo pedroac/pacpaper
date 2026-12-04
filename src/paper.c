@@ -1,0 +1,157 @@
+#define _GNU_SOURCE
+#include "paper.h"
+#include "palette.h"
+#include "atomic_file.h"
+#include <ctype.h>
+#include <errno.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+
+void paper_config_init(PaperConfig *c) {
+    memset(c, 0, sizeof(*c));
+    c->global.mode = PAPER_FILL;
+}
+
+PaperMode paper_choose_mode(unsigned iw, unsigned ih, bool has_alpha, unsigned sw, unsigned sh) {
+    if (!sw || !sh || !iw || !ih) return PAPER_FILL;
+    if (iw >= sw && ih >= sh) return PAPER_FILL;
+    if (has_alpha) return PAPER_CENTER;
+    bool large = (uint64_t)iw * 100 >= (uint64_t)sw * PAPER_LARGE_PERCENT && (uint64_t)ih * 100 >= (uint64_t)sh * PAPER_LARGE_PERCENT;
+    /* the shapes are close when the cross products are: iw/ih against sw/sh */
+    uint64_t a = (uint64_t)iw * sh, b = (uint64_t)ih * sw, diff = a > b ? a - b : b - a;
+    bool close = diff * 100 <= b * PAPER_RATIO_PERCENT;
+    return large && close ? PAPER_FILL : PAPER_CENTER;
+}
+
+bool paper_color_parse(const char *t, uint32_t *rgb) {
+    uint8_t c[4];
+    bool alpha;
+    if (!pac_hex_color(t, c, &alpha) || alpha) return false;   /* #rgb or #rrggbb */
+    *rgb = (uint32_t)c[0] << 16 | (uint32_t)c[1] << 8 | c[2];
+    return true;
+}
+
+bool paper_picker_parse(const char *text, uint32_t *rgb) {
+    if (!text) return false;
+    while (isspace((unsigned char)*text)) text++;
+    size_t n = strlen(text);
+    while (n > 0 && isspace((unsigned char)text[n - 1])) n--;
+    if (n == 0 || n > PAPER_PICKER_OUT_MAX) return false;
+    char buf[PAPER_PICKER_OUT_MAX + 1];
+    memcpy(buf, text, n);
+    buf[n] = '\0';
+    size_t digits = buf[0] == '#' ? n - 1 : n;
+    if (digits == 8) buf[n - 2] = '\0';
+    return paper_color_parse(buf, rgb);
+}
+
+bool paper_path_expand(const char *value, char *out, size_t size) {
+    const char *home = getenv("HOME");
+    int n;
+    if (value[0] == '~' && value[1] == '/' && home && *home) n = snprintf(out, size, "%s/%s", home, value + 2);
+    else n = snprintf(out, size, "%s", value);
+    return n >= 0 && (size_t)n < size;
+}
+
+static PaperSetting *slot(PaperConfig *c, const char *name) {
+    for (int i = 0; i < c->count; i++)
+        if (strcmp(c->out[i].name, name) == 0) return &c->out[i].s;
+    if (c->count >= PAPER_MAX_OUTPUTS || strlen(name) > PAPER_NAME_MAX) return NULL;
+    strcpy(c->out[c->count].name, name);
+    return &c->out[c->count++].s;
+}
+
+bool paper_config_handler(const char *key, const char *value, void *data) {
+    PaperConfig *c = data;
+    const char *dot = strchr(key, '.');
+    size_t klen = dot ? (size_t)(dot - key) : strlen(key);
+    PaperSetting *s = &c->global;
+    if (dot) {
+        if (!dot[1]) return false;
+        if (!(s = slot(c, dot + 1))) return false;
+    }
+    if (klen == 9 && strncmp(key, "wallpaper", 9) == 0) {
+        if (strlen(value) > PAPER_PATH_MAX) return false;
+        strcpy(s->wallpaper, value);
+        return true;
+    }
+    if (klen == 4 && strncmp(key, "mode", 4) == 0) {
+        if (strcmp(value, "fill") == 0) s->mode = PAPER_FILL;
+        else if (strcmp(value, "center") == 0) s->mode = PAPER_CENTER;
+        else return false;
+        s->has_mode = true;
+        return true;
+    }
+    if (klen == 5 && strncmp(key, "color", 5) == 0) {
+        if (!paper_color_parse(value, &s->color)) return false;
+        s->has_color = true;
+        return true;
+    }
+    return false;
+}
+
+void paper_config_for(const PaperConfig *c, const char *output, PaperSetting *out) {
+    *out = c->global;
+    for (int i = 0; output && i < c->count; i++) {
+        if (strcmp(c->out[i].name, output) != 0) continue;
+        const PaperSetting *o = &c->out[i].s;
+        if (o->wallpaper[0]) strcpy(out->wallpaper, o->wallpaper);
+        if (o->has_mode) { out->mode = o->mode; out->has_mode = true; }
+        if (o->has_color) { out->color = o->color; out->has_color = true; }
+    }
+}
+
+bool paper_conf_set(const char *path, const char *key, const char *value) {
+    if (strpbrk(key, "\r\n=") || (value && strpbrk(value, "\r\n#"))) return false;   /* a "#" would start a comment: the value would be lost */
+    char *old = NULL;
+    size_t len = 0;
+    FILE *f = fopen(path, "re");
+    if (f) {
+        struct stat st;
+        if (fstat(fileno(f), &st) != 0 || !S_ISREG(st.st_mode) || st.st_size > PAPER_CONF_MAX) { fclose(f); return false; }
+        old = malloc((size_t)st.st_size + 1);
+        if (!old) { fclose(f); return false; }
+        len = fread(old, 1, (size_t)st.st_size, f);
+        old[len] = '\0';
+        fclose(f);
+    } else if (errno != ENOENT) {
+        return false;
+    }
+    size_t cap = len + strlen(key) + (value ? strlen(value) : 0) + 8;
+    char *out = malloc(cap);
+    if (!out) { free(old); return false; }
+    size_t o = 0, klen = strlen(key);
+    bool done = false;
+    for (size_t i = 0; i < len;) {
+        size_t e = i;
+        while (e < len && old[e] != '\n') e++;
+        const char *line = old + i;
+        size_t ll = e - i, j = 0;
+        while (j < ll && (line[j] == ' ' || line[j] == '\t')) j++;
+        size_t k = j + klen;
+        while (k < ll && (line[k] == ' ' || line[k] == '\t')) k++;
+        /* "wallpaper" must not match "wallpaper.DP-1": what follows the key is spaces and then '=' */
+        bool mine = j + klen <= ll && line[j] != '#' && strncmp(line + j, key, klen) == 0 && k < ll && line[k] == '=';
+        if (mine && !done) {
+            done = true;
+            if (value) o += (size_t)sprintf(out + o, "%s = %s\n", key, value);
+        } else if (mine) {
+            /* a second line for the same key is dropped: the last one would win and hide the new value */
+        } else {
+            memcpy(out + o, line, ll);
+            o += ll;
+            out[o++] = '\n';
+        }
+        i = e + 1;
+    }
+    if (!done && value) {
+        if (o && out[o - 1] != '\n') out[o++] = '\n';
+        o += (size_t)sprintf(out + o, "%s = %s\n", key, value);
+    }
+    bool ok = atomic_write(path, out, o);
+    free(old);
+    free(out);
+    return ok;
+}

@@ -1,0 +1,251 @@
+# Arabic translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "عذرًا، تعذّر حفظ خلفية الشاشة."
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "عذرًا، لا يمكن فتح تلك الصورة."
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "هذه الصورة صغيرة، لذلك تظهر في الوسط على خلفية متناسقة."
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "تم! هذه الآن خلفية شاشتك."
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "عذرًا، تعذّر تشغيل أداة اختيار الألوان. هل هي مثبّتة؟"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "اختر لونًا في النافذة الأخرى."
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "لم يُختر أي لون."
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "أصبحت لهذه الشاشة الآن نفس خلفية الشاشات الأخرى."
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "هذا طويل جدًا للبحث."
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "عذرًا، البحث يحتاج إلى برنامج curl وهو غير مثبّت."
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "عذرًا، لا يوجد مكان لحفظ الصورة."
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "عذرًا، جلب الصور يحتاج إلى برنامج curl وهو غير مثبّت."
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "جارٍ جلب صورتك…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "عذرًا، تعذّر تنزيل تلك الصورة. حاول مرة أخرى."
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "عذرًا، لم يُعثر على أي صور. هل الحاسوب متصل بالإنترنت؟"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "لم يُعثر على شيء. جرّب كلمات أخرى أو لونًا آخر."
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "انقر على صورة لاستخدامها."
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "هذا طويل جدًا."
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "لا يمكن عرضها"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "لا شيء بعد"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "أي شاشة؟"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "كل الشاشات"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "الشاشة %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "خلفية شاشتك الآن"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "لا شيء بعد. اختر واحدة أدناه!"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "لون سادة"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "صورة في المنتصف"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "صورة تملأ الشاشة"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "مثل الشاشات الأخرى"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "الألوان"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "صوري"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "صور من الإنترنت"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "انقر على لون"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "جارٍ الاختيار…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "اختيار لون آخر…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "انقر على صورة من حاسوبك"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "ماذا تود أن ترى؟"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "جبال، فضاء، قطط…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "بحث"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "لون تحبه (يمكنك تخطي هذا)"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "رجوع"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "لا توجد صور في هذا المجلد."
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s: %s: تعذّرت قراءته: %s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "ليس ملفًا عاديًا"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "كبير جدًا"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "لا يمكن قراءته"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s: %s: %s، تم تجاهله\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s: %s:%d: السطر طويل جدًا، تم تجاهله\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s: %s:%d: السطر يحتوي على بايت NUL، تم تجاهله\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s: %s:%d: المتوقع \"مفتاح = قيمة\"\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s: %s:%d: تم تجاهل \"%s = %s\"\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s: %s: كبير جدًا، يُتجاهل الباقي\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s: تعذّر الاتصال بخادم الكلام، لذا لن يُنطق شيء\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s: rsvg-convert غير مثبّت، لذلك لا تُعرض أيقونات SVG\n"

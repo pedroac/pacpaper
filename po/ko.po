@@ -1,0 +1,251 @@
+# Korean translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "죄송합니다. 배경화면을 저장할 수 없었습니다."
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "죄송합니다. 그 그림은 열 수 없습니다."
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "이 그림은 작아서 어울리는 배경 위 가운데에 놓입니다."
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "완료! 이제 이것이 배경화면입니다."
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "죄송합니다. 색 선택기를 시작할 수 없었습니다. 설치되어 있나요?"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "다른 창에서 색을 고르세요."
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "색을 고르지 않았습니다."
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "이 화면도 이제 다른 화면과 같은 배경화면입니다."
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "검색하기에는 너무 깁니다."
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "죄송합니다. 검색에는 curl 프로그램이 필요한데 설치되어 있지 않습니다."
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "검색 중…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "죄송합니다. 그림을 보관할 곳이 없습니다."
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "죄송합니다. 그림을 가져오려면 curl 프로그램이 필요한데 설치되어 있지 않습니다."
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "그림을 가져오는 중…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "죄송합니다. 그 그림을 다운로드할 수 없었습니다. 다시 시도해 주세요."
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "죄송합니다. 그림을 찾을 수 없었습니다. 컴퓨터가 인터넷에 연결되어 있나요?"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "찾은 것이 없습니다. 다른 단어나 다른 색을 시도해 보세요."
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "사용할 그림을 클릭하세요."
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "너무 깁니다."
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "표시할 수 없음"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "아직 없음"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "배경화면"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "어느 화면?"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "모든 화면"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "화면 %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "현재 배경화면"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "아직 없습니다. 아래에서 골라 보세요!"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "단색"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "그림, 가운데"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "그림, 화면에 가득"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "다른 화면과 같게"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "색"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "내 그림"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "온라인 그림"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "색을 클릭하세요"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "고르는 중…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "다른 색 고르기…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "컴퓨터에 있는 그림을 클릭하세요"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "무엇을 보고 싶으세요?"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "산, 우주, 고양이…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "검색"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "마음에 드는 색 (건너뛰어도 됩니다)"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "뒤로"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "이 폴더에는 그림이 없습니다."
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s: %s: 읽을 수 없습니다: %s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "일반 파일이 아닙니다"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "너무 큽니다"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "읽을 수 없습니다"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s: %s: %s, 무시했습니다\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s: %s:%d: 줄이 너무 길어 무시했습니다\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s: %s:%d: 줄에 NUL 바이트가 있어 무시했습니다\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s: %s:%d: \"키 = 값\" 형식이어야 합니다\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s: %s:%d: \"%s = %s\"을(를) 무시했습니다\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s: %s: 너무 큽니다. 나머지는 무시합니다\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s: 음성 서버에 연결할 수 없어 아무것도 읽지 않습니다\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s: rsvg-convert가 설치되어 있지 않아 SVG 아이콘이 표시되지 않습니다\n"

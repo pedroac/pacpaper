@@ -1,0 +1,251 @@
+# Russian translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "К сожалению, не удалось сохранить обои."
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "К сожалению, это изображение нельзя открыть."
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "Это изображение маленькое, поэтому оно расположено по центру на подходящем фоне."
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "Готово! Теперь это ваши обои."
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "К сожалению, не удалось запустить выбор цвета. Он установлен?"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "Выберите цвет в другом окне."
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "Цвет не выбран."
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "Теперь на этом экране те же обои, что и на остальных."
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "Слишком длинный запрос для поиска."
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "К сожалению, для поиска нужна программа curl, а она не установлена."
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "Поиск…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "К сожалению, негде сохранить изображение."
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "К сожалению, для получения изображений нужна программа curl, а она не установлена."
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "Получаем ваше изображение…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "К сожалению, не удалось загрузить это изображение. Попробуйте ещё раз."
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "К сожалению, изображений не найдено. Компьютер подключён к интернету?"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "Ничего не найдено. Попробуйте другие слова или другой цвет."
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "Щёлкните изображение, чтобы использовать его."
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "Слишком длинно."
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "Невозможно показать"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "Пока ничего"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "Обои"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "Какой экран?"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "Все экраны"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "Экран %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "Ваши текущие обои"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "Пока ничего. Выберите ниже!"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "Однотонный цвет"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "Изображение по центру"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "Изображение на весь экран"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "Как на других экранах"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "Цвета"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "Мои изображения"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "Изображения в интернете"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "Щёлкните цвет"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "Выбор…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "Выбрать другой цвет…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "Щёлкните изображение с вашего компьютера"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "Что вы хотите увидеть?"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "горы, космос, кошки…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "Поиск"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "Цвет, который вам нравится (можно пропустить)"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "Назад"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "В этой папке нет изображений."
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s: %s: не удаётся прочитать: %s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "не обычный файл"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "слишком большой"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "не читается"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s: %s: %s, пропущено\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s: %s:%d: строка слишком длинная, пропущена\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s: %s:%d: в строке есть нулевой байт, пропущена\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s: %s:%d: ожидалось «ключ = значение»\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s: %s:%d: «%s = %s» пропущено\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s: %s: слишком большой, остальное пропущено\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s: нет связи с сервером речи, ничего не будет озвучено\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s: rsvg-convert не установлен, поэтому значки SVG не показываются\n"

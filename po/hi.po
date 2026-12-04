@@ -1,0 +1,251 @@
+# Hindi translation of pacpaper.
+# Copyright (C) 2026 the pacpaper authors
+# This file is distributed under the same license as the pacpaper package.
+# Machine-written: please review with a native speaker.
+msgid ""
+msgstr ""
+"Project-Id-Version: pacpaper 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-02 00:00+0000\n"
+"Last-Translator: machine translation, not reviewed\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/pacpaperconf.c:249
+msgid "Sorry, the wallpaper could not be saved."
+msgstr "क्षमा करें, वॉलपेपर सहेजा नहीं जा सका।"
+
+#: src/pacpaperconf.c:258
+msgid "Sorry, that picture cannot be opened."
+msgstr "क्षमा करें, वह चित्र खोला नहीं जा सकता।"
+
+#: src/pacpaperconf.c:271
+msgid "This picture is small, so it is in the middle on a matching background."
+msgstr "यह चित्र छोटा है, इसलिए यह मेल खाती पृष्ठभूमि पर बीच में है।"
+
+#: src/pacpaperconf.c:271 src/pacpaperconf.c:283 src/pacpaperconf.c:313
+#: src/pacpaperconf.c:544
+msgid "Done! This is your wallpaper now."
+msgstr "हो गया! यह अब आपका वॉलपेपर है।"
+
+#: src/pacpaperconf.c:299
+msgid "Sorry, the color picker could not be started. Is it installed?"
+msgstr "क्षमा करें, रंग चयनकर्ता शुरू नहीं हो सका। क्या यह इंस्टॉल है?"
+
+#: src/pacpaperconf.c:302
+msgid "Choose a color in the other window."
+msgstr "दूसरी विंडो में एक रंग चुनें।"
+
+#: src/pacpaperconf.c:308
+msgid "No color was chosen."
+msgstr "कोई रंग नहीं चुना गया।"
+
+#: src/pacpaperconf.c:319
+msgid "This screen now has the same wallpaper as the others."
+msgstr "इस स्क्रीन पर अब वही वॉलपेपर है जो दूसरी स्क्रीनों पर है।"
+
+#: src/pacpaperconf.c:425
+msgid "That is too long to search for."
+msgstr "खोजने के लिए यह बहुत लंबा है।"
+
+#: src/pacpaperconf.c:434
+msgid "Sorry, searching needs the program curl, and it is not installed."
+msgstr "क्षमा करें, खोज के लिए curl प्रोग्राम चाहिए, और वह इंस्टॉल नहीं है।"
+
+#: src/pacpaperconf.c:435 src/pacpaperconf.c:851
+msgid "Searching…"
+msgstr "खोज रहे हैं…"
+
+#: src/pacpaperconf.c:473
+msgid "Sorry, there is no place to keep the picture."
+msgstr "क्षमा करें, चित्र रखने के लिए कोई जगह नहीं है।"
+
+#: src/pacpaperconf.c:481
+msgid "Sorry, getting pictures needs the program curl, and it is not installed."
+msgstr "क्षमा करें, चित्र लाने के लिए curl प्रोग्राम चाहिए, और वह इंस्टॉल नहीं है।"
+
+#: src/pacpaperconf.c:483
+msgid "Getting your picture…"
+msgstr "आपका चित्र लाया जा रहा है…"
+
+#: src/pacpaperconf.c:499
+msgid "Sorry, that picture could not be downloaded. Please try again."
+msgstr "क्षमा करें, वह चित्र डाउनलोड नहीं हो सका। कृपया फिर कोशिश करें।"
+
+#: src/pacpaperconf.c:505
+msgid "Sorry, no pictures could be found. Is the computer connected to the internet?"
+msgstr "क्षमा करें, कोई चित्र नहीं मिला। क्या कंप्यूटर इंटरनेट से जुड़ा है?"
+
+#: src/pacpaperconf.c:509
+msgid "Nothing found. Try other words, or another color."
+msgstr "कुछ नहीं मिला। दूसरे शब्द या दूसरा रंग आज़माएँ।"
+
+#: src/pacpaperconf.c:510
+msgid "Click a picture to use it."
+msgstr "किसी चित्र को उपयोग करने के लिए उस पर क्लिक करें।"
+
+#: src/pacpaperconf.c:577
+msgid "That is too long."
+msgstr "यह बहुत लंबा है।"
+
+#: src/pacpaperconf.c:691
+msgid "Cannot be shown"
+msgstr "दिखाया नहीं जा सकता"
+
+#: src/pacpaperconf.c:691
+msgid "Nothing yet"
+msgstr "अभी कुछ नहीं"
+
+#: src/pacpaperconf.c:737
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+#: src/pacpaperconf.c:751
+msgid "Which screen?"
+msgstr "कौन-सी स्क्रीन?"
+
+#: src/pacpaperconf.c:754
+msgid "All screens"
+msgstr "सभी स्क्रीन"
+
+#: src/pacpaperconf.c:759
+#, c-format
+msgid "Screen %d"
+msgstr "स्क्रीन %d"
+
+#: src/pacpaperconf.c:772
+msgid "Your wallpaper now"
+msgstr "आपका वर्तमान वॉलपेपर"
+
+#: src/pacpaperconf.c:773
+msgid "Nothing yet. Choose one below!"
+msgstr "अभी कुछ नहीं। नीचे से एक चुनें!"
+
+#: src/pacpaperconf.c:773
+msgid "A plain color"
+msgstr "एक सादा रंग"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, in the middle"
+msgstr "एक चित्र, बीच में"
+
+#: src/pacpaperconf.c:773
+msgid "A picture, filling the screen"
+msgstr "एक चित्र, पूरी स्क्रीन भरता हुआ"
+
+#: src/pacpaperconf.c:776
+msgid "Same as the other screens"
+msgstr "दूसरी स्क्रीनों जैसा"
+
+#: src/pacpaperconf.c:784
+msgid "Colors"
+msgstr "रंग"
+
+#: src/pacpaperconf.c:784
+msgid "My pictures"
+msgstr "मेरे चित्र"
+
+#: src/pacpaperconf.c:784
+msgid "Pictures online"
+msgstr "ऑनलाइन चित्र"
+
+#: src/pacpaperconf.c:819
+msgid "Click a color"
+msgstr "किसी रंग पर क्लिक करें"
+
+#: src/pacpaperconf.c:841
+msgid "Choosing…"
+msgstr "चुन रहे हैं…"
+
+#: src/pacpaperconf.c:841
+msgid "Pick another color…"
+msgstr "दूसरा रंग चुनें…"
+
+#: src/pacpaperconf.c:844
+msgid "Click a picture from your computer"
+msgstr "अपने कंप्यूटर से किसी चित्र पर क्लिक करें"
+
+#: src/pacpaperconf.c:847
+msgid "What would you like to see?"
+msgstr "आप क्या देखना चाहेंगे?"
+
+#: src/pacpaperconf.c:850
+msgid "mountains, space, cats…"
+msgstr "पहाड़, अंतरिक्ष, बिल्लियाँ…"
+
+#: src/pacpaperconf.c:851
+msgid "Search"
+msgstr "खोजें"
+
+#: src/pacpaperconf.c:853
+msgid "A color you like (you can skip this)"
+msgstr "एक रंग जो आपको पसंद हो (आप इसे छोड़ सकते हैं)"
+
+#: src/pacpaperconf.c:892
+msgid "Go back"
+msgstr "वापस जाएँ"
+
+#: src/pacpaperconf.c:902
+msgid "There are no pictures in this folder."
+msgstr "इस फ़ोल्डर में कोई चित्र नहीं है।"
+
+#: ../pacommon/src/config_file.c:67
+#, c-format
+msgid "%s: %s: cannot be read: %s\n"
+msgstr "%s: %s: पढ़ा नहीं जा सकता: %s\n"
+
+#: ../pacommon/src/config_file.c:72
+msgid "not a regular file"
+msgstr "सामान्य फ़ाइल नहीं है"
+
+#: ../pacommon/src/config_file.c:73
+msgid "too large"
+msgstr "बहुत बड़ी"
+
+#: ../pacommon/src/config_file.c:76
+msgid "cannot be read"
+msgstr "पढ़ा नहीं जा सकता"
+
+#: ../pacommon/src/config_file.c:77
+#, c-format
+msgid "%s: %s: %s, ignored\n"
+msgstr "%s: %s: %s, अनदेखा किया गया\n"
+
+#: ../pacommon/src/config_file.c:89
+#, c-format
+msgid "%s: %s:%d: line too long, ignored\n"
+msgstr "%s: %s:%d: पंक्ति बहुत लंबी है, अनदेखी की गई\n"
+
+#: ../pacommon/src/config_file.c:90
+#, c-format
+msgid "%s: %s:%d: line has a NUL byte, ignored\n"
+msgstr "%s: %s:%d: पंक्ति में NUL बाइट है, अनदेखी की गई\n"
+
+#: ../pacommon/src/config_file.c:102
+#, c-format
+msgid "%s: %s:%d: expected \"key = value\"\n"
+msgstr "%s: %s:%d: \"कुंजी = मान\" अपेक्षित था\n"
+
+#: ../pacommon/src/config_file.c:110
+#, c-format
+msgid "%s: %s:%d: ignoring \"%s = %s\"\n"
+msgstr "%s: %s:%d: \"%s = %s\" अनदेखा किया गया\n"
+
+#: ../pacommon/src/config_file.c:116
+#, c-format
+msgid "%s: %s: too large, the rest is ignored\n"
+msgstr "%s: %s: बहुत बड़ी है, बाकी अनदेखा किया गया\n"
+
+#: ../pacommon/src/speech.c:61
+#, c-format
+msgid "%s: cannot reach the speech server, so nothing will be spoken\n"
+msgstr "%s: स्पीच सर्वर से संपर्क नहीं हो सका, इसलिए कुछ बोला नहीं जाएगा\n"
+
+#: ../pacommon/src/icon_theme.c:298
+#, c-format
+msgid "%s: rsvg-convert is not installed, so SVG icons are not shown\n"
+msgstr "%s: rsvg-convert इंस्टॉल नहीं है, इसलिए SVG आइकन नहीं दिखाए जाते\n"
