@@ -33,17 +33,17 @@ your comments stay.
 
 Made to need no explanation. It shows your wallpaper now, and three ways to change it, one at a time:
 
-- **Colors**: click one.
+- **Colors**: click one. ![Colors picker screenshot](docs/screenshot_color.png)
 - **My pictures**: browse your Pictures folder (and the folders in it) and click a picture. How it is shown is
   decided for you: *as large as the screen* fills it; otherwise a picture *with transparency* is put in the middle;
   one that is *large* (60% of the screen each way) and has *nearly the screen's shape* (within 10%) fills it; any
   other, too small, is put in the middle. A picture in the middle gets the average of the colors along its edges
-  behind it (`color` in the settings, which you can change by hand).
+  behind it (`color` in the settings, which you can change by hand). ![My Picture picker screenshot](docs/screenshot_my_picture.png)
 - **Pictures online**: the most popular pictures show up as soon as you open it; or type what you would like to see
   (and, if you want, click a color), press Enter, click a picture. Only "general" pictures are searched, and words
   like smoking, sexy and scary are left out (`HAVEN_EXCLUDE` in `src/paper_tunables.h`). It is always filled. It is saved in `~/.local/share/pacpaper/` and set as the wallpaper, with the first
   color that [wallhaven](https://wallhaven.cc) gives for it behind it. The search asks for pictures of your
-  screen's size.
+  screen's size. ![Online Picture picker screenshot](docs/screenshot_online_picture.png)
 
 With several screens, **Which screen?** chooses all of them or one; a choice for all of them replaces what a connected
 screen had of its own. A folder with more than 150 entries shows the first ones, folders first (`PAPER_BROWSE_MAX`).
