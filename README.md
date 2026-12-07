@@ -4,7 +4,7 @@ The wallpaper for Wayland compositors with `wlr-layer-shell`, and a small window
 
 - **pacpaper** draws the wallpaper (on the background layer of each monitor) and does nothing else.
 - **pacpaperconf** chooses it: a color, a picture file, or a picture found on wallhaven; filled or centered; for
-  every monitor or for one. It looks like the windows of [paccontrol](../paccontrol).
+  every monitor or for one. It looks like the windows of [paccontrol](https://github.com/pedroac/paccontrol).
 
 ```
 make                  # builds both (needs pacommon: git submodule update --init, or ../pacommon, or PACOMMON=)
