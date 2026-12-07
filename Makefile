@@ -6,7 +6,7 @@ $(error pacommon not found: run `git submodule update --init`, clone it next to 
 endif
 include $(PACOMMON)/pac.mk
 
-# pacpaperconf is built on pacommon's windows (gui_win.c, gui_kit.c, cmdjob.c), so that it looks and behaves like paconf's.
+# pacpaperconf is built on pacommon's windows (gui_win.c, gui_kit.c, cmdjob.c), so that it looks and behaves like paccontrol's.
 
 CC ?= gcc
 # I18N=0 builds an English-only pacpaperconf: no gettext, HarfBuzz, FriBidi or catalogs.
